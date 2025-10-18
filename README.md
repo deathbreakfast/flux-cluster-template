@@ -11,6 +11,7 @@ This template implements Flux in a way that promotes legibility and ease of use 
 ## ✨ Features
 
 - Automated, reproducible, customizable setup through Ansible templates and playbooks
+- Pre configured [devcontainer](https://code.visualstudio.com/docs/devcontainers/containers) ready to go
 - Opinionated implementation of Flux with [strong community support](https://github.com/onedr0p/flux-cluster-template/tree/main#-help)
 - Encrypted secrets thanks to [SOPS](https://github.com/getsops/sops) and [Age](https://github.com/FiloSottile/age)
 - Web application firewall thanks to [Cloudflare Tunnels](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)
@@ -140,6 +141,62 @@ Once you have installed Debian on your nodes, there are six stages to getting a 
 2. Clone **your new repo** to you local workstation and `cd` into it.
 
 ### 🌱 Stage 2: Setup your local workstation environment
+
+There are two ways to set up the work environment. Using a [devcontainer](https://code.visualstudio.com/docs/devcontainers/containers) or manually.
+
+#### Dev Containers
+
+1. Install the most recent version of [docker](docs.docker.com/engine/install/debian).
+
+  ```sh
+  # Add Docker's official GPG key:
+  sudo apt-get update
+  sudo apt-get install ca-certificates curl gnupg
+  sudo install -m 0755 -d /etc/apt/keyrings
+  curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+  # Add the repository to Apt sources:
+  echo \
+    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
+    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+  sudo apt-get update
+
+  # Install Docker
+  sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  ```
+
+2. Install [Node.JS](https://github.com/nodesource/distributions?tab=readme-ov-file#debian-and-ubuntu-based-distributions). Once installed we need to make sure we update to the stable version of node.
+
+  ```sh
+  # Install Node.JS
+  sudo apt-get install nodejs npm
+
+  # Update Node
+  sudo npm -g n
+  ```
+
+3. Install [devcontainer cli](https://github.com/devcontainers/cli).
+
+  ```sh
+  npm install -g @devcontainers/cli
+  ```
+
+4. Build devcontainer image from the root of the git folder.
+
+  ```sh
+  # Build Image
+  sudo devcontainer build --workspace-folder ./ --config .devcontainer/devcontainer.json
+  ```
+5. Start the container.
+
+  ```sh
+  # Start the container
+  sudo devcontainer up --workspace-holder ./
+  ```
+
+#### Manual Setup
 
 1. Install the most recent version of [task](https://taskfile.dev/), see the task [installation docs](https://taskfile.dev/installation/) for other supported platforms.
 
